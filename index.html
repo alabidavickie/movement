@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | The Movement</title>
+  <meta name="description" content="Register for The Movement. Open to community members and guests.">
+  <meta property="og:title" content="Register | The Movement">
+  <meta property="og:description" content="Join the movement. Register to secure your spot.">
+  <meta property="og:image" content="/assets/logo.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt=""><span data-s="event_name">The Movement</span></a>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <span class="eyebrow">Registration open</span>
+        <h1>Join<br><em>the</em> movement</h1>
+        <p class="lede" data-s="tagline">Join the movement. Register below to secure your spot.</p>
+        <dl class="details">
+          <div class="detail"><dt>Date</dt><dd data-s="event_date">To be announced</dd></div>
+          <div class="detail"><dt>Time</dt><dd data-s="event_time">To be announced</dd></div>
+          <div class="detail"><dt>Venue</dt><dd data-s="venue">To be announced</dd></div>
+        </dl>
+        <p class="about" data-s="description"></p>
+      </section>
+
+      <section class="card" id="card" aria-live="polite">
+        <form id="form" novalidate>
+          <h2>Register</h2>
+          <p class="sub">All fields are required.</p>
+          <div class="alert error" id="formError" role="alert"></div>
+
+          <div class="field" data-f="full_name">
+            <label for="full_name">Full name <span class="req">*</span></label>
+            <input class="input" id="full_name" name="full_name" autocomplete="name" maxlength="120" placeholder="e.g. Ada Okafor">
+            <div class="err">Enter your full name</div>
+          </div>
+
+          <div class="field" data-f="email">
+            <label for="email">Email address <span class="req">*</span></label>
+            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+            <div class="err">Enter a valid email address</div>
+          </div>
+
+          <div class="field" data-f="phone">
+            <label for="phone">Phone number <span class="req">*</span></label>
+            <div class="phone-row">
+              <div id="dialCombo"></div>
+              <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Phone number">
+            </div>
+            <div class="err">Enter a valid phone number</div>
+          </div>
+
+          <div class="field" data-f="country">
+            <span class="label" id="countryLabel">Country of residence <span class="req">*</span></span>
+            <div id="countryCombo"></div>
+            <div class="err">Select your country</div>
+          </div>
+
+          <div class="field" data-f="member_type">
+            <span class="label" id="mtLabel">I am registering as <span class="req">*</span></span>
+            <div class="choice" role="radiogroup" aria-labelledby="mtLabel">
+              <input type="radio" name="member_type" id="mt_c" value="community">
+              <label for="mt_c"><strong>Community member</strong><small>Already part of the movement</small></label>
+              <input type="radio" name="member_type" id="mt_o" value="outsider">
+              <label for="mt_o"><strong>Guest</strong><small>New here or visiting</small></label>
+            </div>
+            <div class="err">Choose one option</div>
+          </div>
+
+          <div id="extraFields"></div>
+
+          <!-- honeypot -->
+          <div class="sr-only" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="field" data-f="consent">
+            <label class="consent"><input type="checkbox" id="consent"> <span>I agree that The Movement may store my details to manage this registration and contact me about the event.</span></label>
+            <div class="err">You must agree to continue</div>
+          </div>
+
+          <button class="btn block" id="submit" type="submit" disabled><span class="spinner"></span><span class="txt">Complete the form to register</span></button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="sponsors" id="sponsors">
+    <div class="sponsors-head"><span>Our partners &amp; sponsors</span></div>
+    <div class="marquee"><div class="track"></div></div>
+    <p class="footnote">© <span id="yr"></span> The Movement · <a href="/admin">Admin</a></p>
+  </footer>
+
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>
